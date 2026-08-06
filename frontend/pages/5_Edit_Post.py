@@ -7,6 +7,10 @@ if not st.session_state.token:
     st.warning("Please login first")
     st.stop()
 
+if not st.session_state.selected_post:
+    st.warning("Please select a post to edit")
+    st.stop()
+
 if st.session_state.get("token"):
     st.markdown(
         f"""
@@ -38,9 +42,14 @@ if st.button("Update",key=f"update_{post['id']}"):
     response = update_post(post_id,title,content)
     if response.status_code == 200:
         st.success("Post updated successfully")
+        st.session_state.selected_post = None #Removing selected post
         with st.spinner("Redirecting..."):
-            time.sleep(3)
+            time.sleep(2)
         st.switch_page("pages/3_My_Posts.py")
     else:
         st.error(response.text)
+
+if st.button("Cancel"):
+    st.session_state.selected_post = None #Removing selected post
+    st.switch_page("pages/3_My_Posts.py")
 

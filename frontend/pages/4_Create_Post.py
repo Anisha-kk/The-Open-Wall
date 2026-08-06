@@ -34,3 +34,6 @@ if st.button("Publish"):
         st.switch_page("pages/3_My_Posts.py")
     else:
         st.error(response.text)
+
+if st.button("Cancel"):
+    st.switch_page("pages/3_My_Posts.py")
