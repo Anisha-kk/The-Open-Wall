@@ -119,27 +119,27 @@ alembic upgrade head
 ```bash
 python -m pytest -v
 ```
-
+---
 ## Result 
-<img width="1920" height="1080" alt="Screenshot (5094)" src="https://github.com/user-attachments/assets/83c91d23-ce1c-4d61-8cce-b49ffce36faa" />
 
-<img width="1920" height="1080" alt="Screenshot (5095)" src="https://github.com/user-attachments/assets/cb4cef8c-e15f-4143-a090-fc0df1dd4e96" />
+<img width="1920" height="1026" alt="Screenshot (5094)" src="https://github.com/user-attachments/assets/878fe7e6-7e03-40f6-b2ae-47702170cdf5" />
 
-<img width="1920" height="1080" alt="Screenshot (5096)" src="https://github.com/user-attachments/assets/9ba87a23-b714-4375-b5fc-4f78223fb6f8" />
+<img width="1920" height="1017" alt="Screenshot (5095)" src="https://github.com/user-attachments/assets/72ad4f81-54d7-44a8-b6b8-dc83dd2d3022" />
 
-<img width="1920" height="1080" alt="Screenshot (5097)" src="https://github.com/user-attachments/assets/2c0ef116-9549-4a50-a1f5-bbc93290ab95" />
+<img width="1920" height="1013" alt="Screenshot (5096)" src="https://github.com/user-attachments/assets/cde1bd4c-0f7d-4043-84f4-8e00d18b8bcf" />
 
-<img width="1920" height="1080" alt="Screenshot (5098)" src="https://github.com/user-attachments/assets/2c04b48d-8a67-4006-bae3-a0f9565f4604" />
+<img width="1920" height="1009" alt="Screenshot (5097)" src="https://github.com/user-attachments/assets/b6beb2aa-d1d5-479a-9ed7-091294099447" />
 
-<img width="1920" height="1080" alt="Screenshot (5099)" src="https://github.com/user-attachments/assets/6e226d05-2b4f-4acc-9be8-369054341aef" />
+<img width="1920" height="1005" alt="Screenshot (5098)" src="https://github.com/user-attachments/assets/c1595824-914b-4aec-9fba-22df76e1c314" />
 
-<img width="1920" height="1080" alt="Screenshot (5100)" src="https://github.com/user-attachments/assets/2cd8961f-ac03-445c-bae4-79abc44a0463" />
+<img width="1920" height="1009" alt="Screenshot (5099)" src="https://github.com/user-attachments/assets/cefad984-c390-4d86-a6ac-917b66e647bb" />
 
 ## Future Improvements
 
 - Refresh Tokens
 - Email Verification
-- Image Upload
+- Conditions for password
+- Image  Upload
 - Search
 - Comments
 - Redis Cache
