@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+Important docs/
+Old codes/
+venv/
+secret_key_generation.py
+secret.env
+
+
+
