@@ -2,6 +2,9 @@ import time
 
 import streamlit as st
 from frontend.api_calls import register
+from frontend.navigation import go_home_navigator
+
+go_home_navigator()
 
 st.title("Register")
 
@@ -19,7 +22,7 @@ if st.button("Register"):
             "Registration successful"
         )
         time.sleep(2)
-        st.switch_page("pages/4_Create_Post.py")
+        st.switch_page("pages/3_My_Posts.py")
     else:
         st.error(
             response.json()["detail"]

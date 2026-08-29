@@ -2,6 +2,9 @@ import time
 
 import streamlit as st
 from frontend.api_calls import create_post
+from frontend.navigation import show_logged_in_navigation,show_navigation
+
+
 
 if not st.session_state.token:
     st.warning("Please login first")
@@ -19,6 +22,9 @@ if st.session_state.get("token"):
         """,
         unsafe_allow_html=True
     )
+    show_logged_in_navigation()
+else:
+    show_navigation()
 
 st.title("Create Post")
 

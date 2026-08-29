@@ -2,6 +2,9 @@ import time
 
 import streamlit as st
 from frontend.api_calls import get_my_posts,delete_post
+from frontend.navigation import show_logged_in_navigation,show_navigation
+
+
 
 if st.session_state.get("token"):
     st.markdown(
@@ -15,6 +18,9 @@ if st.session_state.get("token"):
         """,
         unsafe_allow_html=True
     )
+    show_logged_in_navigation()
+else:
+    show_navigation()
 
 st.title("My Posts")
 

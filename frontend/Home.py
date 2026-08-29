@@ -1,6 +1,7 @@
 import streamlit as st
 from frontend.session import initialize_session
 from frontend.api_calls import get_posts
+from frontend.navigation import show_logged_in_navigation,show_navigation
 
 st.set_page_config(
     page_title="The Open Wall Blog App",
@@ -24,6 +25,10 @@ if st.session_state.get("token"):
         """,
         unsafe_allow_html=True
     )
+    show_logged_in_navigation()
+else:
+    show_navigation()
+
 
 st.title("Welcome to The Open Wall")
 st.write(""" 

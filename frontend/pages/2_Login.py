@@ -2,6 +2,9 @@ import time
 
 import streamlit as st
 from frontend.api_calls import login
+from frontend.navigation import go_home_navigator
+
+go_home_navigator()
 
 st.title("Login")
 
