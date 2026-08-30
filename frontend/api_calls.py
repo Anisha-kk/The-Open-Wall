@@ -1,7 +1,9 @@
+import os
+
 import requests
 import streamlit as st
-
-BASE_URL = "http://localhost:8000"
+from config import BASE_URL
+#BASE_URL = "http://localhost:8000"
 
 """
 CALLS AND RETURNS THE API RESULTS
