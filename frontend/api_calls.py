@@ -2,9 +2,9 @@ import os
 
 import requests
 import streamlit as st
-from config import BASE_URL
-#BASE_URL = "http://localhost:8000"
 
+#BASE_URL = "http://localhost:8000"
+BASE_URL = st.secrets["BASE_URL"]#FRom streamlit secrets
 """
 CALLS AND RETURNS THE API RESULTS
 """
