@@ -17,8 +17,11 @@ def get_config(key):
         return value
 
     # Then check Streamlit secrets
-    if key in st.secrets:
-        return st.secrets[key]
+    try:
+        if key in st.secrets:
+            return st.secrets[key]
+    except Exception:
+        pass
 
     return None
 
