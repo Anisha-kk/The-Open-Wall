@@ -9,7 +9,7 @@ from database.db import DATABASE_URL
 import database.models
 
 config = context.config
-config.set_main_option("sqlalchemy.url", DATABASE_URL)#Uses the db url set in the env variable
+config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))#Uses the db url set in the env variable
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
