@@ -104,12 +104,11 @@ http://localhost:8501
 
 ## Future Improvements
 
-- Refresh Tokens
 - Email Verification
 - Image  Upload
 - Search
 - Comments
-- Redis Cache
+
 
 
 
