@@ -80,29 +80,54 @@ def my_posts(user=Depends(get_current_user),page: int = 1,db: Session = Depends(
 
 #=====Update post=====
 @router.put("/posts/{post_id}")
-def update_post(post_id: int,updated_post: PostCreate,db: Session = Depends(get_db)):
+def update_post(post_id: int,updated_post: PostCreate,current_user=Depends(get_current_user),db: Session = Depends(get_db)):
+    post = crud.get_post(db, post_id)#Get the post
+    #Selected post not found
+    if not post:
+        raise HTTPException(
+            status_code=404,
+            detail="Post not found"
+        )
+    #The author of the post is not the logged in user - should not allow updation
+    if post.author_id != current_user.id:
+        raise HTTPException(
+            status_code=403,
+            detail="You can only update your own posts"
+        )
+    #Succesful updation
     post = crud.update_post(
         db,
         post_id,
         updated_post.title,
         updated_post.content
     )
+    return post
+
+#=====Delete post=====
+@router.delete("/posts/{post_id}")
+def delete_post(post_id: int,current_user=Depends(get_current_user),db: Session = Depends(get_db)):
+    post = crud.get_post(db, post_id)
+    #If selected post does not exist
     if not post:
         raise HTTPException(
             status_code=404,
             detail="Post not found"
         )
-    return post
+    #The author of the post is not the logged in user - should not allow deletion
+    if post.author_id != current_user.id:
+        raise HTTPException(
+            status_code=403,
+            detail="You can only delete your own posts"
+        )
 
-#=====Delete post=====
-@router.delete("/posts/{post_id}")
-def delete_post(post_id: int,db: Session = Depends(get_db)):
     deleted = crud.delete_post(db, post_id)
+
     if not deleted:
         raise HTTPException(
             status_code=404,
             detail="Post not found"
         )
+
     return {
         "message": "Post deleted successfully"
     }

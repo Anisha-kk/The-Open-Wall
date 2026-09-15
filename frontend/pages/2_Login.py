@@ -2,6 +2,7 @@ import time
 
 import streamlit as st
 from frontend.api_calls import login
+from frontend.data_validation import data_valid
 from frontend.navigation import go_home_navigator
 
 go_home_navigator()
@@ -12,6 +13,10 @@ username = st.text_input("Username")
 password = st.text_input("Password",type="password")
 
 if st.button("Login"):
+    validation_response = data_valid(username,password)
+    if validation_response!="Valid":
+        st.error(validation_response)
+        st.stop()
     response = login(username,password)
     if response.status_code == 200:
         data = response.json()

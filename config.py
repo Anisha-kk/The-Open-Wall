@@ -1,11 +1,6 @@
 import os
 from dotenv import load_dotenv
 import streamlit as st
-'''
-To allow:
-Local development using secret.env
-Production or Docker deployments using injected environment variables without modifying the code.
-'''
 
 load_dotenv("secret.env")
 
@@ -29,4 +24,3 @@ def get_config(key):
 DATABASE_URL = get_config("DATABASE_URL")
 SECRET_KEY = get_config("SECRET_KEY")
 BASE_URL = get_config("BASE_URL")
-

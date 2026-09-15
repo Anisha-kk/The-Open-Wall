@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 
 class PostCreate(BaseModel):
@@ -20,8 +20,13 @@ class PostResponse(BaseModel):
 
 
 class CreateUser(BaseModel):
-    username: str
-    password: str
+    username: str = Field(min_length=1)
+    email: EmailStr
+    password: str = Field(min_length=8)
+
+class User(BaseModel):
+    username: str = Field(min_length=1)
+    password: str = Field(min_length=1)
 
 class PostWithVotes(BaseModel):
     id: int

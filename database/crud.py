@@ -9,9 +9,10 @@ def get_user_by_username(db: Session, username: str):
 def get_user_by_user_id(db: Session, user_id: int):
     return db.query(models.User).filter(models.User.id == user_id).first()
 
-def create_user(db: Session, username: str, password: str):
+def create_user(db: Session, username: str, password: str,email:str):
     user = models.User(
         username=username,
+        email=email,
         hashed_password=hash_password(password)
     )
     db.add(user)
@@ -30,14 +31,7 @@ def create_post(db: Session, post, author_id: int):
     db.refresh(db_post)
     return db_post
 
-'''
-def get_posts(db: Session,skip: int = 0, limit: int = 5):
-    return db.query(models.Post)\
-        .order_by(models.Post.created_at.desc())\
-        .offset(skip)\
-        .limit(limit)\
-        .all()
-'''
+
 def get_posts_with_votes(db: Session, skip: int = 0, limit: int = 5):
     rows=(
         db.query(

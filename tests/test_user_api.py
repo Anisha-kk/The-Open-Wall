@@ -88,6 +88,51 @@ def test_register_existing_user(mock_existing,client):
         "detail":"Username already exists"
     }
 
+@patch("api.routes.users.crud.get_user_by_username")
+def test_register_empty_username(mock_existing,client):
+    mock_existing.return_value = MagicMock()
+    response = client.post(
+        "/register",
+        json={
+            "username":"",
+            "password":"password123"
+        }
+    )
+    assert response.status_code==400
+    assert response.json()=={
+        "detail":"Username cannot be empty"
+    }
+
+@patch("api.routes.users.crud.get_user_by_username")
+def test_register_empty_password(mock_existing,client):
+    mock_existing.return_value = MagicMock()
+    response = client.post(
+        "/register",
+        json={
+            "username":"Abcdefg",
+            "password":""
+        }
+    )
+    assert response.status_code==400
+    assert response.json()=={
+        "detail":"Password cannot be empty"
+    }
+
+@patch("api.routes.users.crud.get_user_by_username")
+def test_register_password_less_than_8_characters(mock_existing,client):
+    mock_existing.return_value = MagicMock()
+    response = client.post(
+        "/register",
+        json={
+            "username":"Aabb",
+            "password":"pass"
+        }
+    )
+    assert response.status_code==400
+    assert response.json()=={
+        "detail":"Password should have 8 or more characters"
+    }
+
 @patch("api.routes.users.create_access_token")
 @patch("api.routes.users.verify_password")
 @patch("api.routes.users.crud.get_user_by_username")

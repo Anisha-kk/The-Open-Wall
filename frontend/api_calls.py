@@ -16,11 +16,12 @@ def get_headers():
         }
     return {}
 
-def register(username, password):
+def register(username, password,email):
     return requests.post(
         f"{BASE_URL}/register",
         json={
             "username": username,
+            "email":email,
             "password": password
         }
     )

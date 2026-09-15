@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 import database.crud as crud
 from database.db import get_db
-from api.schemas import CreateUser
+from api.schemas import CreateUser, User
 from api.auth import create_access_token, verify_password, verify_token,oauth2_scheme
 
 
@@ -30,7 +30,7 @@ def register(user: CreateUser,db: Session = Depends(get_db)):
             status_code=400,
             detail="Username already exists"
         )
-    new_user = crud.create_user(db,user.username,user.password)
+    new_user = crud.create_user(db,user.username,user.password,user.email)
     token = create_access_token(
             {
                 "sub": str(new_user.id),
@@ -48,7 +48,7 @@ def register(user: CreateUser,db: Session = Depends(get_db)):
 
 #=============Login============
 @router.post("/login")
-def login(credentials: CreateUser,db: Session = Depends(get_db)):
+def login(credentials: User,db: Session = Depends(get_db)):
     user = crud.get_user_by_username(db,credentials.username)
     if not user:
         raise HTTPException(
